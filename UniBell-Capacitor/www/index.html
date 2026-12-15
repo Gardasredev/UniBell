@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UniBell — PC preview</title>
+<style>
+:root{--bg:#090d20;--panel:#141c38;--panel2:#202b55;--purple:#8057ff;--text:#f2f3ff;--muted:#929bb9;--radius:28px;--panel-alpha:1}
+body{--page-bg:radial-gradient(circle at 50% 15%,#20274c 0,#0a0e20 45%,#050817 100%)}
+*{box-sizing:border-box}body{margin:0;background:var(--page-bg);font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif;color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.desktop-note{position:fixed;left:28px;top:24px;color:#aab1cc;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.phone{width:390px;height:min(844px,calc(100vh - 40px));min-height:620px;background:var(--bg);border:8px solid #252b40;border-radius:38px;box-shadow:0 30px 90px #0009;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:28px;flex:none;padding:6px 17px 0;font-size:12px;display:flex;justify-content:space-between;color:#e8eaff;background:#090d20}
+.app{flex:1;overflow:auto;padding:17px 18px 20px;scrollbar-width:thin;scrollbar-color:#30395f transparent}
+.brand{text-align:center;color:var(--purple);font-weight:900;letter-spacing:5px;font-size:14px;margin:6px 0 24px}
+.clock{text-align:center;font-size:70px;line-height:1;font-weight:900;letter-spacing:-3px}.seconds{font-size:22px;color:var(--muted);letter-spacing:0}
+.date{text-align:center;color:var(--muted);font-weight:700;margin:14px 0 22px}
+.card{background:color-mix(in srgb,var(--panel) calc(var(--panel-alpha)*100%),transparent);border-radius:var(--radius);padding:20px;margin:0 0 14px}
+.hero{background:linear-gradient(145deg,#36415f,#202a49);text-align:center;padding:22px 18px 25px;min-height:450px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.pill{display:inline-block;background:#65708d88;border-radius:30px;padding:8px 18px;font-weight:800;font-size:13px}
+h1{font-size:34px;margin:10px 0 12px;line-height:1.05}h2{font-size:27px;margin:5px 0 12px}h3{font-size:19px;margin:0 0 9px}
+.muted{color:var(--muted);font-weight:700;line-height:1.5}.purple{color:var(--purple)}
+.circle{width:210px;height:210px;border:14px solid #8993ad66;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:800;margin:8px auto}
+.bottom{height:75px;flex:none;background:#151d3a;display:grid;grid-template-columns:repeat(4,1fr);padding:5px 5px 7px;gap:3px}
+.nav{border:0;background:transparent;color:var(--muted);border-radius:25px;font-weight:800;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.nav .emoji{font-size:22px}.nav.active{background:#302b70;color:white}
+.next{display:flex;justify-content:space-between;align-items:center}.next strong{font-size:25px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}
+.day{background:var(--panel);border:0;border-radius:17px;color:var(--text);padding:12px 2px;font-weight:800;cursor:pointer}.day small{display:block;color:var(--muted);margin-top:5px}.day.active{background:var(--purple)}
+.lesson{display:flex;align-items:center;gap:13px;background:color-mix(in srgb,var(--panel) calc(var(--panel-alpha)*100%),transparent);padding:14px;border-radius:var(--radius);margin:11px 0}
+.num{width:44px;height:44px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-weight:900;flex:none}
+.lesson-main{min-width:0;flex:1}.lesson-main b{display:block;font-size:17px;margin-bottom:4px}.lesson-main small{color:var(--muted);font-weight:700}
+button{font:inherit}.action{border:0;border-radius:30px;padding:12px 17px;background:var(--purple);color:white;font-weight:800;cursor:pointer}.outline{border:1px solid var(--muted);border-radius:28px;padding:11px 13px;background:transparent;color:var(--purple);font-weight:800;cursor:pointer}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px}.counter{display:flex;align-items:center;gap:12px}.round{width:40px;height:40px;border:0;border-radius:50%;background:var(--purple);color:white;font-size:24px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.theme-card{padding:12px;border-radius:22px;background:var(--panel);cursor:pointer;border:2px solid transparent}.theme-card.selected{border-color:var(--purple)}.swatch{height:58px;border-radius:14px;margin-bottom:9px}.control{margin:15px 0}.control label{display:block;font-weight:800;margin-bottom:8px}.choice{display:flex;gap:6px;flex-wrap:wrap}.choice button{border:0;background:var(--panel2);color:white;border-radius:14px;padding:10px 12px;font-weight:700;cursor:pointer}.choice button.selected{background:var(--purple)}input[type=range]{width:100%;accent-color:var(--purple)}
+.preview{background:linear-gradient(120deg,#8155f5,#2874ff);border-radius:24px;padding:18px;font-weight:800}.page-title{font-size:34px;font-weight:900;margin:0 0 4px}.sub{color:var(--muted);font-weight:700;margin:0 0 18px}
+.modal-back{position:absolute;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:24px}.modal{width:100%;background:var(--panel);padding:20px;border-radius:24px}.modal input{width:100%;padding:11px;border:1px solid #485477;border-radius:12px;background:#0d1430;color:white;margin:6px 0 12px}
+.toast{position:absolute;bottom:88px;left:20px;right:20px;background:#30395f;padding:12px;border-radius:16px;text-align:center;display:none}
+@media(max-width:500px){body{padding:0;background:var(--bg)}.desktop-note{display:none}.phone{width:100vw;height:100dvh;min-height:0;border:0;border-radius:0}}
+</style></head>
+<body><div class="desktop-note">UniBell · интерактивный предпросмотр для ПК</div>
+<div class="phone">
+<div class="status"><span id="statusTime">21:01</span><span>◆ ◉ ▰ 49%</span></div>
+<main class="app" id="app"></main>
+<nav class="bottom">
+<button class="nav active" data-tab="0"><span class="emoji">🏠</span>Главная</button>
+<button class="nav" data-tab="1"><span class="emoji">📅</span>Расписание</button>
+<button class="nav" data-tab="2"><span class="emoji">🧩</span>Виджеты</button>
+<button class="nav" data-tab="3"><span class="emoji">🎨</span>Темы</button>
+</nav>
+<div class="modal-back" id="modal"><div class="modal"><h2>Изменить урок</h2><label>Предмет<input id="editSubject"></label><label>Начало<input id="editStart"></label><label>Конец<input id="editEnd"></label><div class="topline"><button class="outline" id="cancelEdit">Отмена</button><button class="action" id="saveEdit">Сохранить</button></div></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const days=['Пн','Вт','Ср','Чт','Пт','Сб'], dayNames=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+const initial=[['Литература','08:30','09:15',10],['Математика','09:25','10:10',10],['Биология','10:20','11:05',20],['Информатика','11:25','12:10',10],['География','12:20','13:05',0]];
+let schedules=Array.from({length:6},()=>initial.map(x=>[...x])),day=1,tab=0,edit=-1,theme='Midnight',shape='Круглые',opacity=100,bgMode='Градиент',animationMode='Обычные';
+const app=document.getElementById('app');
+function now(){return new Date()}function time(){return now().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function add(t,n){let [h,m]=t.split(':').map(Number),d=h*60+m+n;return String(Math.floor(d/60)%24).padStart(2,'0')+':'+String(d%60).padStart(2,'0')}
+function toast(s){let e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
+function nextLesson(list){return list.find(l=>l[1]>time().slice(0,5))}
+function lessonHTML(l,i,editable=false){return `<div class="lesson"><div class="num">${i+1}</div><div class="lesson-main"><b>${l[0]}</b><small>${l[1]}–${l[2]}, 45 мин</small>${editable?`<div class="muted" style="font-size:12px;margin-top:5px">Перемена после урока: ${l[3]} мин</div>`:''}</div>${editable?`<button class="outline" onclick="openEdit(${i})">Изменить</button>`:''}</div>`}
+function home(){let list=schedules[day],next=nextLesson(list),dt=now();return `<div class="brand">U N I B E L L</div><div class="clock">${time().slice(0,5)}<span class="seconds"> ${time().slice(6)}</span></div><div class="date">${dt.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}</div><section class="card hero"><span class="pill">${next?'Учебный день':'Завершено'}</span><h1>${next?'До следующего урока':'Уроки закончились'}</h1><div class="circle">${next?next[1]:'—'}</div><div><h3>${next?'Следующий урок: '+next[0]:'На сегодня уроки закончились'}</h3><div class="muted">${next?'Начало в '+next[1]:'Хорошего отдыха!'}</div></div></section><section class="card"><div class="muted">Следующий урок</div><div class="next"><strong>${next?next[0]:'Уроков больше нет'}</strong><strong class="purple">${next?next[1]:'—'}</strong></div></section><h2>Расписание на ${days[day]}</h2>${list.map((l,i)=>lessonHTML(l,i)).join('')}`}
+function schedule(){let list=schedules[day];return `<h1 class="page-title">Расписание</h1><p class="sub">Изменения сохраняются автоматически</p><button class="outline" style="width:100%" onclick="toast('Импорт из фото добавим следующим этапом')">📷 Загрузить расписание из фото</button><div class="days">${days.map((d,i)=>`<button class="day ${day===i?'active':''}" onclick="setDay(${i})">${d}<small>${i===5?0:schedules[i].length} ур.</small></button>`).join('')}</div><section class="card"><h2>${dayNames[day]}</h2><div class="topline"><b>Количество уроков</b><div class="counter"><button class="round" onclick="count(-1)">−</button><b>${list.length}</b><button class="round" onclick="count(1)">+</button></div></div><p class="muted">Время уроков можно менять вручную. При добавлении нового урока время рассчитывается автоматически.</p></section>${list.map((l,i)=>lessonHTML(l,i,true)).join('')}<div class="topline"><button class="outline" onclick="copyDay()">Скопировать на Пн–Пт</button><button class="outline" onclick="clearDay()">Очистить день</button></div>`}
+function widgets(){return `<h1 class="page-title">Виджеты</h1><p class="sub">Пока ни одного виджета на рабочем столе</p><h2>Стиль виджета</h2><p class="muted">Выберите размер и добавьте виджет на рабочий стол телефона.</p>${[['2×2 Компактный','Текущий предмет и обратный отсчёт до конца урока или перемены.'],['4×2 Средний','Предмет, отсчёт, полоска прогресса и следующий урок.'],['4×4 Большой','Всё сразу: статус, отсчёт, следующий урок, конец занятий и расписание.'],['2×1 Экран блокировки','Компактный вариант для поддерживаемых устройств.']].map(x=>`<section class="card"><h2>${x[0]}</h2><p class="muted">${x[1]}</p><button class="action" onclick="toast('Настоящие системные виджеты появятся в Android-версии')">Добавить на рабочий стол</button></section>`).join('')}`}
+function themes(){let themes=['Neon','Cyber','Minimal','Liquid','Nature','Custom','Midnight'],colors=['linear-gradient(90deg,#eb20d5,#8b36ee)','linear-gradient(90deg,#00d3a6,#087bf5)','linear-gradient(90deg,#5149e8,#7065f4)','linear-gradient(90deg,#04b7d2,#8855ef)','linear-gradient(90deg,#19a74b,#6ab414)','linear-gradient(90deg,#ed68b0,#5d9ef4)','linear-gradient(90deg,#8057ff,#2874ff)'];return `<h1 class="page-title">Темы</h1><p class="sub">Настройте внешний вид приложения</p><h2>Цветовая схема</h2><div class="grid2">${themes.map((t,i)=>`<div class="theme-card ${theme===t?'selected':''}" onclick="setTheme('${t}')"><div class="swatch" style="background:${colors[i]}"></div><b>${t}</b></div>`).join('')}</div><section class="card control"><h2>Форма карточек</h2><div class="choice">${['Квадрат','Мягкие','Круглые','Капсулы'].map(x=>`<button class="${shape===x?'selected':''}" onclick="setShape('${x}')">${x}</button>`).join('')}</div></section><section class="card control"><h2>Прозрачность карточек</h2><div class="topline"><b>Непрозрачность</b><b>${opacity}%</b></div><input type="range" min="30" max="100" value="${opacity}" oninput="setOpacity(this.value)"></section><section class="card"><h2>Фон</h2><div class="choice">${['Цвет','Градиент','Сияние'].map(x=>`<button class="${bgMode===x?'selected':''}" onclick="setBgMode('${x}')">${x}</button>`).join('')}</div><h2 style="margin-top:22px">Анимации</h2><div class="choice">${['Выкл','Обычные','Плавные'].map(x=>`<button class="${animationMode===x?'selected':''}" onclick="setAnimation('${x}')">${x}</button>`).join('')}</div></section><section class="card"><h2>Виджет: предпросмотр</h2><div class="preview">Урок 3<h2>Математика</h2><div style="font-size:35px">12:34</div>до конца урока</div><p class="muted">Так виджет будет выглядеть на рабочем столе.</p></section><button class="outline" style="width:100%" onclick="theme='Midnight';shape='Круглые';opacity=100;bgMode='Градиент';animationMode='Обычные';render()">Сбросить оформление</button>`}
+function applyAppearance(){
+ const palettes={
+  'Midnight':['#090d20','#141c38','#202b55','#8057ff','#f2f3ff','#929bb9','radial-gradient(circle at 50% 15%,#20274c 0,#0a0e20 45%,#050817 100%)'],
+  'Neon':['#10051d','#210b35','#38134e','#e52bd5','#fff1ff','#bd91d0','radial-gradient(circle at 50% 10%,#42105b,#10051d 70%)'],
+  'Cyber':['#031714','#082c2a','#12413e','#00d3ad','#eafffa','#83bcb2','radial-gradient(circle at 50% 10%,#064e48,#031714 72%)'],
+  'Minimal':['#f3f4fb','#ffffff','#e4e6f4','#5b55e8','#17182a','#777b91','linear-gradient(140deg,#f7f7ff,#e6e9fa)'],
+  'Liquid':['#07182c','#102747','#1b3659','#18b9d4','#effaff','#9db8d3','radial-gradient(circle at 50% 10%,#174b70,#07182c 72%)'],
+  'Nature':['#071b12','#102d1d','#1b4329','#42b52d','#f1fff0','#9ab99b','radial-gradient(circle at 50% 10%,#1b512c,#071b12 72%)'],
+  'Custom':['#1b1020','#2b1b38','#443052','#e879b9','#fff1fa','#c6a3bd','radial-gradient(circle at 50% 10%,#54345d,#1b1020 72%)']
+ };
+ const v=palettes[theme]||palettes.Midnight, r=document.documentElement.style;
+ ['--bg','--panel','--panel2','--purple','--text','--muted'].forEach((k,i)=>r.setProperty(k,v[i]));
+ r.setProperty('--page-bg',bgMode==='Цвет'?v[0]:bgMode==='Сияние'?`radial-gradient(circle at 50% 20%,${v[3]},${v[0]} 70%)`:v[6]);
+ r.setProperty('--radius',shape==='Квадрат'?'4px':shape==='Мягкие'?'16px':shape==='Капсулы'?'40px':'28px');
+ r.setProperty('--panel-alpha',opacity/100);
+ document.body.style.transition=animationMode==='Выкл'?'none':'background .35s ease,color .35s ease';
+}
+function render(){applyAppearance();app.innerHTML=[home,schedule,widgets,themes][tab]();document.querySelectorAll('.nav').forEach((b,i)=>b.classList.toggle('active',i===tab));}
+function setDay(i){day=i;render()}function count(n){let a=schedules[day];if(n<0)a.pop();else if(a.length<12){let start=a.length?add(a[a.length-1][2],10):'08:30';a.push(['Новый предмет',start,add(start,45),10])}render()}
+function copyDay(){let src=schedules[day].map(x=>[...x]);schedules.forEach((a,i)=>{if(i!==5)a.splice(0,a.length,...src.map(x=>[...x]))});toast('Расписание скопировано на будние дни');render()}
+function clearDay(){schedules[day]=[];render()}function openEdit(i){edit=i;let l=schedules[day][i];document.getElementById('editSubject').value=l[0];document.getElementById('editStart').value=l[1];document.getElementById('editEnd').value=l[2];document.getElementById('modal').style.display='flex'}
+document.getElementById('cancelEdit').onclick=()=>document.getElementById('modal').style.display='none';
+document.getElementById('saveEdit').onclick=()=>{let l=schedules[day][edit];l[0]=document.getElementById('editSubject').value;l[1]=document.getElementById('editStart').value;l[2]=document.getElementById('editEnd').value;document.getElementById('modal').style.display='none';render()};
+function setTheme(x){theme=x;render()}function setShape(x){shape=x;render()}function setOpacity(x){opacity=+x;applyAppearance();let label=document.querySelector('.control .topline b:last-child');if(label)label.textContent=opacity+'%'}
+function setBgMode(x){bgMode=x;render()}function setAnimation(x){animationMode=x;render()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render()});
+setInterval(()=>{document.getElementById('statusTime').textContent=time().slice(0,5);if(tab===0){let y=app.scrollTop;render();app.scrollTop=y}},1000);render();
+</script></body></html>
